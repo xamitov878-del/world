@@ -1,0 +1,410 @@
+/* nunito-sans-300 - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 300;
+  src: url('../fonts/nunito-sans-v19-latin-300.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* nunito-sans-regular - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../fonts/nunito-sans-v19-latin-regular.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* nunito-sans-600 - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 600;
+  src: url('../fonts/nunito-sans-v19-latin-600.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* nunito-sans-800 - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 800;
+  src: url('../fonts/nunito-sans-v19-latin-800.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+:root {
+  --button-img: url(./img/dark.svg);
+  --search: url(./img/darksearch.svg);
+  --body-color: rgb(250, 250, 250);
+  --select-border: black;
+  --main-color: black;
+  --header-color:white;
+  --logo: url(./img/headerlogo.svg);
+  --input-color: rgb(255, 255, 255);
+  --strelka:url(./img/kursatgich.svg);
+
+}
+
+.dark {
+  --button-img: url(./img/darkmode.svg);
+  --search: url(./img/darkmodesearch.svg);
+  --logo: url(./img/darklogo.png);
+  --body-color: #202C36;
+  --select-border: white;
+  --header-color:#202C36;
+  --main-color: white;
+  --input-color: #2B3844;
+  --strelka:url(./img/kursatgichoq.svg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--body-color);
+}
+
+a,
+ul,
+ol,
+p {
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  list-style: none;
+}
+
+.container {
+  width: 1320px;
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+/* header--start */
+
+.header {
+  box-shadow: 0px 2px 4px 0px #0000000E;
+  padding: 24px;
+  margin-bottom: 48px;
+  position: sticky;
+  top: 0;
+  background-color: var(--header-color);
+}
+
+.header__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.img {
+  background-image: var(--logo);
+  width: 230px;
+  height: 33px;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.header__title {
+  font-family: Nunito Sans;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0px;
+
+}
+
+.header__btn {
+  width: 108px;
+  height: 22px;
+  outline: none;
+  border: none;
+  background-color: inherit;
+  background-image: var(--button-img)
+}
+
+/* header--finish */
+
+/* main--start */
+
+/* section--hero--start */
+
+.section__hero__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.section__hero__input {
+  padding: 18px 10px 18px 32px;
+  background-repeat: no-repeat;
+  background-size: 18px;
+  background-image: var(--search);
+  background-position: 18px center;
+  background-color: var(--input-color);
+  padding-left: 55px;
+  outline: none;
+  border: none;
+  color: var(--main-color);
+  width: 480px;
+  box-shadow: 0px 2px 9px 0px #0000000E;
+}
+
+.dark .section__hero__input::placeholder {
+  color: #ffffff !important;
+  opacity: 1;
+}
+
+.section__hero__inner {
+  position: relative;
+  width: 200px;
+  margin: 20px;
+}
+
+.section-hero-select {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--input-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  color: var(--main-color);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  outline: none;
+}
+
+.select-arrow {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--select-border);
+  pointer-events: none;
+}
+
+.section__hero__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 70px;
+}
+
+.section__hero__item {
+  width: 264px;
+  box-shadow: 10px 7px 7px 7px #00000008;
+  border-radius: 5px;
+  padding-bottom: 40px;
+  overflow: hidden;
+  background-color: var(--input-color);
+}
+
+.section__hero__link {
+  color: inherit;
+}
+
+.section__box{
+  margin-left: 10px;
+}
+
+.section__hero__text {
+  display: inline;
+  margin-bottom: 8px;
+  color: var(--main-color);
+  font-family: Nunito Sans;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0px;
+}
+
+.section__hero__box {
+  padding-left: 20px;
+
+}
+
+.section__hero__title {
+  font-family: Nunito Sans;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: 0px;
+  color: var(--main-color);
+}
+
+/* germany--start */
+
+.germany__header__btn {
+  width: 136px;
+  box-shadow: 0px 0px 7px 0px #0000004B;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  justify-content: center;
+  background-color: var(--input-color);
+  border: none;
+  margin-bottom: 80px;
+  color: var(--main-color);
+  font-family: Nunito Sans;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0px;
+}
+
+.germany__header__btn::before {
+  display: block;
+  content: "";
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  background-image: var(--strelka);
+  background-repeat: no-repeat;
+  background-size: 20px;
+}
+
+.section__germany__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section__germany__inner {
+  display: flex;
+  align-items: center;
+  gap: 141px;
+  margin-left: 120px;
+}
+
+.section__germany__title {
+  font-family: Nunito Sans;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: var(--main-color);
+}
+
+.section__germany__title2 {
+  font-family: Nunito Sans;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  margin-right: 15px;
+  color: var(--main-color);
+
+}
+
+.section__germany__desc {
+  font-family: Nunito Sans;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: var(--main-color);
+  /* opacity: 0.7; */
+}
+
+.section__germany__strong {
+  font-family: Nunito Sans;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: var(--main-color);
+}
+
+.section__germany__list {
+  display: flex;
+  gap: 20px;
+}
+
+.section__germany__link {
+  padding: 5px;
+  text-align: center;
+  background-color: var(--input-color);
+  box-shadow: 0px 0px 4px 1px #0000001B;
+  width: 96px;
+  display: block;
+  color: #111517;
+  font-family: Nunito Sans;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: var(--main-color);
+}
+
+.section__germany__box {
+  display: flex;
+  align-items: center;
+  margin-left: 120px;
+  margin-top: 68px;
+}
+
+@media (max-width: 768px) {
+  /* 1. Konteynerni ekranga moslash */
+  .container {
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  /* 2. Header logotipini kichraytirish */
+  .img {
+    width: 180px;
+    height: 25px;
+  }
+
+  /* 3. Qidiruv inputini to'liq kenglik qilish */
+  .section__hero__input {
+    width: 100%;
+  }
+
+  /* 4. Rasm va matnlarni ustun shakliga keltirish */
+  .section__germany__wrapper, 
+  .section__germany__inner,
+  .section__hero__wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  /* 5. Ortiqcha surilishlarni (margin) olib tashlash */
+  .section__germany__inner,
+  .section__germany__box {
+    margin-left: 0;
+    margin-top: 30px;
+    flex-direction: column; /* Yozuv tepada, linklar pastda bo'ladi */
+    align-items: flex-start; /* Hammasini chap tomonga tekislaydi */
+    gap: 15px; /* Oradagi katta masofani kamaytiramiz */
+  }
+
+  /* 6. Rasmni ekranga moslash */
+  .section__germany__wrapper img {
+    width: 100%;
+    height: auto;
+  }
+
+  .section__hero__item{
+    margin: 0 auto;
+  }
+}
